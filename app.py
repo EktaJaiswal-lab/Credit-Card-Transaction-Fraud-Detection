@@ -46,6 +46,39 @@ st.write(
     "This is an educational demo, not a financial decision tool."
 )
 
+st.subheader("Classification metrics")
+st.caption(
+    "Fraud-class performance on the separate 555,719-row test set at the "
+    "default 0.5 decision threshold."
+)
+
+with st.container(horizontal=True):
+    st.metric("Accuracy", "91.7%", border=True)
+    st.metric("Precision", "2.5%", border=True)
+    st.metric("Recall", "54.7%", border=True)
+    st.metric("F1 score", "4.8%", border=True)
+
+confusion_matrix = pd.DataFrame(
+    [[508444, 45130], [971, 1174]],
+    index=["Legitimate", "Fraud"],
+    columns=["Predicted legitimate", "Predicted fraud"],
+)
+confusion_matrix.index.name = "Actual"
+confusion_matrix.columns.name = "Predicted"
+
+with st.container(border=True):
+    st.markdown("**Confusion matrix**")
+    st.dataframe(
+        confusion_matrix,
+        alt="Confusion matrix showing actual and predicted legitimate and fraud counts",
+        width="stretch",
+    )
+    st.caption(
+        "Rows show actual classes; columns show model predictions. "
+        "The model correctly identified 1,174 fraud cases but also generated "
+        "45,130 false alerts."
+    )
+
 if not MODEL_PATH.is_file():
     st.error("Model not found. Run `python train_model.py` before starting the app.")
     st.stop()
